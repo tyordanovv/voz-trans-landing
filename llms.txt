@@ -1,0 +1,16 @@
+# Voz-Trans
+
+> International car transport between all EU countries on our own car carrier: door to door, CMR-insured, at a fixed price. Send us your route and we answer within {reply} minutes.
+
+- Car transport by car carrier between 23 mainland EU countries (Austria, Belgium, Bulgaria, Croatia, Czechia, Denmark, Estonia, France, Germany, Greece, Hungary, Italy, Latvia, Lithuania, Luxembourg, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden); Ireland, Finland, Cyprus and Malta on request.
+- Car carrier with 8 places; shared loads for private buyers, regular routes for dealers, exporters and fleets, in both directions between Western and Eastern Europe.
+- Free client portal for every customer: live location of the car, all documents (CMR waybill, photo reports, handover protocol, invoice, uploads from the customer) and photos at pickup and delivery.
+- Every transport is quoted individually; requests get an answer within 15 minutes, Monday to Saturday 08:00–19:00 (Bulgarian time).
+- Example: a standard car Amsterdam to Sofia on a shared load usually costs EUR 600–800 incl. VAT.
+- Weekly departures between the Netherlands and Bulgaria (about 2280 km Amsterdam to Sofia, 4–5 days on the road).
+- Languages: English, Bulgarian, German.
+
+## Pages
+- [English](https://tyordanovv.github.io/voz-trans-landing/)
+- [Български](https://tyordanovv.github.io/voz-trans-landing/bg/)
+- [Deutsch](https://tyordanovv.github.io/voz-trans-landing/de/)
