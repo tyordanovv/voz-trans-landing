@@ -20,7 +20,12 @@ npm install
 npm run build          # -> dist/
 ```
 
-Upload `dist/` to any static host. Netlify and Cloudflare Pages also pick up the `_headers` file
+**GitHub Pages (current):** every push to `main` runs `.github/workflows/pages.yml`, which builds the site
+with `SITE_URL=https://tyordanovv.github.io/voz-trans-landing` and publishes `dist/` to the `gh-pages`
+branch. Pages serves that branch (Settings → Pages → Deploy from a branch → `gh-pages` / root). With a
+custom domain later: add it under Settings → Pages, then change `SITE_URL` in the workflow to the domain.
+
+Any other static host: upload `dist/`. Netlify and Cloudflare Pages also pick up the `_headers` file
 (long caching for hashed assets, security headers). Turn on gzip or brotli if your host doesn't do it by default.
 
 After going live:

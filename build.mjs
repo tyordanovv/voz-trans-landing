@@ -15,7 +15,9 @@ import { renderPage } from './src/template.js';
 
 const PREVIEW = process.argv.includes('--preview');
 const OUT = PREVIEW ? 'dist-preview' : 'dist';
-const SITE = site.url.replace(/\/$/, '');
+// SITE_URL overrides config.url, e.g. for the GitHub Pages build (see .github/workflows/pages.yml)
+const SITE = (process.env.SITE_URL || site.url).replace(/\/$/, '');
+const ROOT = new URL(`${SITE}/`).pathname; // "/" on a domain, "/voz-trans-landing/" on GitHub Pages
 // English at the root is also the x-default for visitors in other languages (e.g. Dutch)
 const LANGS = [
   { t: en, dir: '' },
@@ -352,7 +354,7 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   `${OUT}/404.html`,
-  `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${site.brand}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#104a36;color:#fff;font:17px/1.5 system-ui,sans-serif}main{margin:18px;padding:48px;border:3px solid #fff;border-radius:20px;max-width:560px}h1{margin:0 0 12px;font-size:40px;line-height:1}a{color:#fff;font-weight:700;margin-right:18px}</style></head><body><main><h1>404</h1><p>This page doesn't exist. Тази страница не съществува. Diese Seite gibt es nicht.</p><p><a href="/">English</a><a href="/bg/">Български</a><a href="/de/">Deutsch</a></p></main></body></html>\n`
+  `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${site.brand}</title><link rel="icon" href="${ROOT}favicon.svg" type="image/svg+xml"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#104a36;color:#fff;font:17px/1.5 system-ui,sans-serif}main{margin:18px;padding:48px;border:3px solid #fff;border-radius:8px;max-width:560px}h1{margin:0 0 12px;font-size:40px;line-height:1}a{color:#fff;font-weight:700;margin-right:18px}</style></head><body><main><h1>404</h1><p>This page doesn't exist. Тази страница не съществува. Diese Seite gibt es nicht.</p><p><a href="${ROOT}">English</a><a href="${ROOT}bg/">Български</a><a href="${ROOT}de/">Deutsch</a></p></main></body></html>\n`
 );
 if (!PREVIEW) {
   // Netlify / Cloudflare Pages: long cache for hashed assets, sane security headers
