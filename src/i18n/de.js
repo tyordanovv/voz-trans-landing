@@ -55,7 +55,7 @@ export default {
         text: 'Wir holen das Auto beim Händler, auf der Auktion oder beim Privatverkäufer ab, prüfen es und fotografieren es mit Datum und Uhrzeit. Sie müssen nicht dabei sein.',
       },
       { title: 'Gesichert und versichert', text: 'Das Auto wird auf unserem Autotransporter verzurrt und fährt unter unserer CMR-Versicherung, mit CMR-Frachtbrief.' },
-      { title: 'Tracking auf der ganzen Strecke', text: 'Sie erhalten einen Tracking-Link und Updates auf Deutsch, Englisch oder Bulgarisch und wissen immer, wo Ihr Auto ist.' },
+      { title: 'Tracking auf der ganzen Strecke', text: 'Sie erhalten kostenlosen Zugang zu unserem Kundenportal: Live-Standort, Dokumente und Fotos Ihres Autos, auf Deutsch, Englisch oder Bulgarisch.' },
       { title: 'Kein Zoll innerhalb der EU', text: 'Im EU-Binnenmarkt fahren Autos frei: keine Zollpapiere und keine Abfertigung an den Grenzen.' },
       { title: 'Übergabe an Ihrer Adresse', text: 'Zustellung an Ihre Adresse oder einen Ort Ihrer Wahl, mit zweitem Fotoprotokoll. Unterschreiben, Schlüssel nehmen, fertig.' },
     ],
@@ -88,6 +88,36 @@ export default {
         cta: 'Angebot für mein Auto',
       },
     ],
+  },
+
+  portal: {
+    h2: "Ihr Auto live verfolgen, kostenlos",
+    intro: "Jeder Kunde bekommt ab der Abholung kostenlosen Zugang zu unserem Online-Portal: wo das Auto gerade ist, alle Dokumente und die Fotos, an einem Ort.",
+    items: [
+      { title: "Live-Standort", text: "Sehen Sie auf der Karte, wo Ihr Auto gerade ist und wann es ankommt. Ohne den Fahrer anzurufen." },
+      { title: "Alle Dokumente an einem Ort", text: "Laden Sie CMR-Frachtbrief, Fotoprotokolle, Übergabeprotokoll und Rechnung herunter. Was wir von Ihnen brauchen, etwa den Kaufvertrag, laden Sie am selben Ort hoch." },
+      { title: "Fotos Ihres Autos", text: "Fotos mit Datum und Uhrzeit bei Abholung und Zustellung, damit Sie den Zustand mit eigenen Augen sehen, bevor es bei Ihnen ist." },
+    ],
+    // the example screen next to it
+    mock: {
+      label: "Beispiel des Kundenportals",
+      order: "Auftrag VT-2412-031",
+      car: "BMW 320d Touring",
+      status: "Unterwegs",
+      where: "bei Budapest",
+      eta: "Ankunft Do., 14:00",
+      live: "Live",
+      docs: "Dokumente",
+      photos: "Fotos bei Abholung",
+      docList: [
+        { name: "CMR-Frachtbrief", state: "bereit", done: true },
+        { name: "Fotoprotokoll Abholung, 24 Fotos", state: "bereit", done: true },
+        { name: "Kaufvertrag", state: "von Ihnen hochgeladen", done: true },
+        { name: "Übergabeprotokoll", state: "nach Zustellung", done: false },
+        { name: "Rechnung", state: "nach Zustellung", done: false },
+      ],
+      photoLabels: ["Vorne", "Seite", "Hinten", "Tacho"],
+    },
   },
 
   calc: {
@@ -148,7 +178,7 @@ export default {
     points: [
       'Regelmäßige Strecken zwischen West- und Osteuropa, jede Woche geplant',
       'Ein Ansprechpartner auf Deutsch, Englisch oder Bulgarisch',
-      'CMR-Frachtbrief und Fotoprotokoll für jedes Auto',
+      'Live-Standort, CMR-Frachtbrief und Fotos jedes Autos in einem Portal',
       'Rechnungen mit Reverse Charge für EU-Firmen',
       'Komplettladungen mit {capacity} Autos zum besten Preis pro Auto',
     ],
@@ -178,6 +208,10 @@ export default {
       {
         q: 'Haben Sie feste Abfahrten?',
         a: 'Wir planen jede Woche Strecken in der ganzen EU nach Auftragslage und kombinieren Ladungen, damit der Lkw kaum leer fährt. Zwischen den Niederlanden und Bulgarien fahren wir jede Woche. Fragen Sie nach dem nächsten freien Termin auf Ihrer Strecke.',
+      },
+      {
+        q: "Kann ich sehen, wo mein Auto ist?",
+        a: "Ja. Jeder Kunde bekommt kostenlosen Zugang zu unserem Online-Portal: Live-Standort des Lkw, voraussichtliche Ankunft, alle Dokumente (CMR-Frachtbrief, Fotoprotokolle, Übergabeprotokoll, Rechnung) und die Fotos bei Abholung und Zustellung. Dort laden Sie auch die Unterlagen hoch, die wir von Ihnen brauchen.",
       },
       {
         q: 'Ist mein Auto während des Transports versichert?',

@@ -55,7 +55,7 @@ export default {
         text: 'We collect the car from the dealer, auction or private seller, check it and photograph it with date and time. You don’t need to be there.',
       },
       { title: 'Loaded and insured', text: 'The car is strapped down on our car carrier and travels under our CMR insurance, with the CMR waybill.' },
-      { title: 'Tracked all the way', text: 'You get a tracking link and updates in English, German or Bulgarian, so you always know where your car is.' },
+      { title: 'Tracked all the way', text: 'You get free access to our client portal: live location, documents and photos of your car, in English, German or Bulgarian.' },
       { title: 'No customs inside the EU', text: 'Cars move freely in the EU single market: no customs papers and no clearance at the borders.' },
       { title: 'Handover at your door', text: 'Delivery to your address or a place you choose, with a second photo report. Sign, take the keys, done.' },
     ],
@@ -88,6 +88,36 @@ export default {
         cta: 'Quote for my car',
       },
     ],
+  },
+
+  portal: {
+    h2: "Follow your car live, free of charge",
+    intro: "Every client gets free access to our online portal from the day we pick the car up: where it is right now, every document and the photos, in one place.",
+    items: [
+      { title: "Live location", text: "See on the map where your car is right now and when it arrives. No calling the driver." },
+      { title: "All documents in one place", text: "Download the CMR waybill, photo reports, the handover protocol and the invoice. Upload what we need from you, like the purchase contract, in the same place." },
+      { title: "Photos of your car", text: "Dated photos at pickup and at delivery, so you see its condition with your own eyes before it reaches you." },
+    ],
+    // the example screen next to it
+    mock: {
+      label: "Example of the client portal",
+      order: "Order VT-2412-031",
+      car: "BMW 320d Touring",
+      status: "On the road",
+      where: "near Budapest",
+      eta: "Arrives Thu, 14:00",
+      live: "Live",
+      docs: "Documents",
+      photos: "Photos at pickup",
+      docList: [
+        { name: "CMR waybill", state: "ready", done: true },
+        { name: "Pickup photo report, 24 photos", state: "ready", done: true },
+        { name: "Purchase contract", state: "uploaded by you", done: true },
+        { name: "Handover protocol", state: "after delivery", done: false },
+        { name: "Invoice", state: "after delivery", done: false },
+      ],
+      photoLabels: ["Front", "Side", "Rear", "Odometer"],
+    },
   },
 
   calc: {
@@ -148,7 +178,7 @@ export default {
     points: [
       'Regular routes between Western and Eastern Europe, planned every week',
       'One contact person, in English, German or Bulgarian',
-      'CMR waybill and photo report for every car',
+      'Live location, CMR waybill and photos of every car in one portal',
       'Invoices with reverse charge for EU companies',
       'Full loads of {capacity} cars at the best price per car',
     ],
@@ -178,6 +208,10 @@ export default {
       {
         q: 'Do you have fixed departures?',
         a: 'We plan routes across the EU every week as orders come in and combine loads, so the truck rarely drives empty. Between the Netherlands and Bulgaria we drive every week. Ask us for the next free date on your route.',
+      },
+      {
+        q: "Can I see where my car is?",
+        a: "Yes. Every client gets free access to our online portal: the live location of the truck, the expected arrival time, all documents (CMR waybill, photo reports, handover protocol, invoice) and the photos taken at pickup and delivery. You also upload the papers we need from you there.",
       },
       {
         q: 'Is my car insured during transport?',

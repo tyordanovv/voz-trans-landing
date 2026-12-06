@@ -195,6 +195,54 @@ ${sprite}
 </section>
 
 
+<section class="band portal" id="portal" aria-labelledby="portal-title">
+  <div class="wrap portal__grid">
+    <div class="portal__copy">
+      <h2 class="h2" id="portal-title">${esc(t.portal.h2)}</h2>
+      <p class="lead">${esc(t.portal.intro)}</p>
+      <ul class="pfeats">
+        ${t.portal.items
+          .map((it, i) => `<li class="pfeat">${icon(['i-pin', 'i-doc', 'i-camera'][i], 'pfeat__ic')}<div><h3 class="pfeat__t">${esc(it.title)}</h3><p class="pfeat__x">${esc(it.text)}</p></div></li>`)
+          .join('')}
+      </ul>
+    </div>
+    <div class="pmock__wrap">
+      <figure class="pmock" role="img" aria-label="${esc(t.portal.mock.label)}">
+        <div class="pmock__bar"><span class="pmock__brand">${icon('i-logo', 'pmock__logo')}${esc(site.brand)}</span><span class="pmock__order">${esc(t.portal.mock.order)}</span></div>
+        <div class="pmock__head">
+          <div><p class="pmock__car">${esc(t.portal.mock.car)}</p><p class="pmock__route">${esc(placeName('amsterdam'))} – ${esc(placeName('sofia'))}</p></div>
+          <span class="pmock__status"><i></i>${esc(t.portal.mock.status)}</span>
+        </div>
+        <div class="pmock__map">
+          <svg viewBox="0 0 400 150" aria-hidden="true">
+            <polyline class="pm-road" points="24,112 92,74 150,96 214,70 282,52 340,78 378,60"/>
+            <polyline class="pm-done" points="24,112 92,74 150,96 214,70"/>
+            <circle class="pm-city" cx="24" cy="112" r="5"/><circle class="pm-city" cx="378" cy="60" r="5"/>
+            <text class="pm-label" x="18" y="136">${esc(placeName('amsterdam'))}</text><text class="pm-label" x="384" y="44" text-anchor="end">${esc(placeName('sofia'))}</text>
+            <circle class="pm-pulse" cx="214" cy="70" r="9"/><circle class="pm-truck" cx="214" cy="70" r="7"/>
+          </svg>
+          <span class="pmock__live"><i></i>${esc(t.portal.mock.live)}</span>
+          <p class="pmock__where">${icon('i-pin')}<span><b>${esc(t.portal.mock.where)}</b> · ${esc(t.portal.mock.eta)}</span></p>
+        </div>
+        <div class="pmock__cols">
+          <div>
+            <p class="pmock__h">${esc(t.portal.mock.docs)}</p>
+            <ul class="pmock__docs">${t.portal.mock.docList
+              .map((d) => `<li class="${d.done ? 'is-done' : ''}">${icon(d.done ? 'i-check' : 'i-clock', 'pmock__dic')}<span>${esc(d.name)}<small>${esc(d.state)}</small></span></li>`)
+              .join('')}</ul>
+          </div>
+          <div>
+            <p class="pmock__h">${esc(t.portal.mock.photos)}</p>
+            <div class="pmock__photos">${t.portal.mock.photoLabels
+              .map((l, i) => `<span class="pph pph--${i}">${i === 3 ? `<b class="pph__odo">124 380</b>` : `<svg viewBox="0 0 120 44"><use href="#car-${i === 1 ? 'suv' : 'sedan'}"/></svg>`}<small>${esc(l)} · 09:4${i}</small></span>`)
+              .join('')}</div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="band calc" id="quote" aria-labelledby="calc-title">
   <div class="wrap">
     <div class="head">

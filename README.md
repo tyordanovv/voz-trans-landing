@@ -54,7 +54,7 @@ All in `src/config.js`:
 Statements in the copy that must match how you actually operate (edit them in `src/i18n/*.js`):
 23 mainland EU countries, regular routes in both directions between Western and Eastern Europe, weekly
 departures Netherlands–Bulgaria (mentioned once, in the FAQ about fixed departures), GPS tracking link,
-own truck with 8 places, winch for non-running cars, the example route via Romania (no non-EU borders),
+own truck with 8 places, the free client portal (live location, documents, photos), winch for non-running cars, the example route via Romania (no non-EU borders),
 the 15-minute reply, opening hours, the example price.
 
 The 15-minute promise only holds if a request reaches someone's phone at once. Point `formEndpoint` at
@@ -73,6 +73,14 @@ with notifications). The form posts:
 
 Also needed before launch: a privacy policy page (the form collects personal data) and, for German
 visitors, an Impressum. The footer already shows the company data.
+
+## Client portal section
+
+"Follow your car live, free of charge" (`#portal`, between "Who we drive for" and the quote form) promises
+every client free access to an online portal: live location, all documents (CMR waybill, photo reports,
+handover protocol, invoice, plus the papers the client uploads) and photos at pickup and delivery. The
+screen next to it is an illustration built in HTML (`t.portal.mock` in `src/i18n/*.js`); the portal itself
+is not part of this site. The tracking step of the journey, the dealer list and a FAQ answer say the same.
 
 ## Quote form
 

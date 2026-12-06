@@ -342,6 +342,7 @@ fs.writeFileSync(
 
 - Car transport by car carrier between ${countries.length} mainland EU countries (${countries.map((c) => c.name[0]).join(', ')}); Ireland, Finland, Cyprus and Malta on request.
 - Car carrier with ${site.capacity} places; shared loads for private buyers, regular routes for dealers, exporters and fleets, in both directions between Western and Eastern Europe.
+- Free client portal for every customer: live location of the car, all documents (CMR waybill, photo reports, handover protocol, invoice, uploads from the customer) and photos at pickup and delivery.
 - Every transport is quoted individually; requests get an answer within ${site.replyMinutes} minutes, Monday to Saturday ${site.hours.opens}–${site.hours.closes} (Bulgarian time).${examplePrice ? `\n- Example: a standard car ${byId(places, examplePrice.from).name[0]} to ${byId(places, examplePrice.to).name[0]} on a shared load usually costs EUR ${examplePrice.min}–${examplePrice.max} incl. VAT.` : ''}
 - Weekly departures between the Netherlands and Bulgaria (about ${routeKm} km Amsterdam to Sofia, 4–5 days on the road).
 - Languages: English, Bulgarian, German.
