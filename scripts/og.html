@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/.cache/fonts-og.css">
+<style>*{font-feature-settings:'locl' 0 !important}:root{--h:'Open Sauce Sans','Onest',sans-serif}:root:lang(bg){--h:'Onest',sans-serif}
+  html,body{margin:0;background:#104a36}
+  .og{position:relative;width:1200px;height:630px;overflow:hidden;color:#fff;font-family:'Inter',sans-serif;
+      background:radial-gradient(90% 90% at 70% 45%,#1a6249 0%,#104a36 50%,#0b3b2b 100%)}
+  canvas{position:absolute;inset:0}
+  .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,59,43,.96) 0%,rgba(11,59,43,.75) 34%,rgba(11,59,43,0) 56%)}
+  .frame{position:absolute;inset:16px;border:4px solid #fff;border-radius:10px}
+  .copy{position:absolute;left:60px;top:54px;right:560px}
+  .brand{display:flex;align-items:center;gap:14px;font:600 30px/1 var(--h);text-transform:uppercase;letter-spacing:.005em;margin-bottom:52px}
+  .brand img{width:52px;height:52px;border-radius:7px;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+  h1{margin:0;font:600 56px/1.06 var(--h);letter-spacing:-.042em}
+  h1 span{display:block}
+  .facts{position:absolute;left:60px;bottom:56px;display:flex;gap:54px}
+  .facts b{display:block;font:600 36px/1.1 var(--h);letter-spacing:-.03em}
+  .facts small{font-size:19px;opacity:.85}
+  .icon{position:absolute;inset:0;display:none}
+</style></head>
+<body><div class="og" id="og"><canvas id="c" width="1200" height="630"></canvas><div class="shade"></div><div class="frame"></div>
+<div class="copy"><div class="brand"><img src="/.cache/logo.svg" alt=""><span id="brand"></span></div><h1 id="title"></h1></div>
+<div class="facts" id="facts"></div></div>
+<script>
+const qs=new URLSearchParams(location.search);
+const mode=qs.get('mode')||'og';
+async function go(){
+  const map=await (await fetch('/.cache/map.json')).json();
+  const cats=new Uint8Array(map.cols*map.rows);let i=0;
+  for(const tok of map.rle.split(',')){const v=+tok[0],n=parseInt(tok.slice(1),36);cats.fill(v,i,i+n);i+=n}
+  const c=document.getElementById('c');const g=c.getContext('2d');
+  let W,H,S,OX,OY,R;
+  if(mode==='poster'){W=1600;H=Math.round(1600*map.halfH);S=800;OX=800;OY=H/2;R=2.3;document.getElementById('og').style.width=W+'px';document.getElementById('og').style.height=H+'px';
+    document.querySelectorAll('.shade,.frame,.copy,.facts').forEach(e=>e.remove());}
+  else{W=1200;H=630;S=385;OX=830;OY=318;R=1.35;}
+  c.width=W;c.height=H;
+  const X=x=>OX+x*S, Y=y=>OY-y*S;
+  for(let j=0;j<map.rows;j++)for(let k=0;k<map.cols;k++){const v=cats[j*map.cols+k];if(!v)continue;
+    const x=map.x0+k*map.s+(j%2?map.s/2:0),y=map.y0+j*map.dy;
+    g.fillStyle=v>1?'rgba(228,242,233,.42)':'rgba(255,255,255,.16)';
+    g.beginPath();g.arc(X(x),Y(y),R,0,Math.PI*2);g.fill();}
+  const line=(pts,w,col,blur)=>{g.save();g.shadowColor=col;g.shadowBlur=blur;g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';g.lineCap='round';g.beginPath();pts.forEach(([x,y],n)=>n?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)));g.stroke();g.restore();};
+  const route=map.route.map(p=>[p.x,p.y]);
+  [route,...(map.lanes||[])].forEach(l=>{line(l,6,'rgba(255,210,63,.18)',10);line(l,2.4,'rgba(255,210,63,.9)',0);});
+  for(const id of ['lisboa','madrid','paris','amsterdam','hamburg','stockholm','tallinn','warszawa','milano','roma','wien','budapest','bucuresti','sofia','athina']){const [x,y]=map.places[id];g.fillStyle='#fff';g.beginPath();g.arc(X(x),Y(y),3.6,0,Math.PI*2);g.fill();}
+  if(mode==='og'){
+    const d=await (await fetch('/.cache/og-'+qs.get('lang')+'.json')).json();
+    document.documentElement.lang=d.lang;
+    document.getElementById('brand').textContent=d.brand;
+    document.getElementById('title').innerHTML=d.lines.map(l=>'<span></span>').join('');
+    [...document.querySelectorAll('#title span')].forEach((s,n)=>s.textContent=d.lines[n]);
+    const f=document.getElementById('facts');
+    d.facts.forEach(([v,l])=>{const e=document.createElement('div');const b=document.createElement('b');b.textContent=v;const s=document.createElement('small');s.textContent=l;e.append(b,s);f.append(e)});
+  }
+  await document.fonts.ready;
+  document.body.dataset.ready='1';
+}
+go();
+</script></body></html>
